@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VetCare.ViewModels"
+             xmlns:models="clr-namespace:VetCare.Models"
+             x:Class="VetCare.Views.ReportesPage"
+             x:DataType="vm:ReportesViewModel"
+             Title="Reportes"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
+          Padding="20"
+          RowSpacing="10">
+
+        <Label Text="Reportes y estadísticas"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="#29445D"/>
+
+        <!-- Estadísticas por especie -->
+
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="10">
+
+            <Label Text="Estadísticas por especie"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#29445D"/>
+
+            <HorizontalStackLayout Spacing="10">
+
+                <Button Text="Generar"
+                        BackgroundColor="#29445D"
+                        TextColor="White"
+                        Command="{Binding GenerarCommand}"
+                        IsEnabled="{Binding NoProcesando}"/>
+
+                <Button Text="Cancelar"
+                        BackgroundColor="#B33A3A"
+                        TextColor="White"
+                        Command="{Binding CancelarCommand}"
+                        IsEnabled="{Binding Procesando}"/>
+
+            </HorizontalStackLayout>
+
+            <ProgressBar Progress="{Binding Progreso}"
+                         ProgressColor="#29445D"
+                         HeightRequest="10"/>
+
+            <Label Text="{Binding Progreso, StringFormat='{0:P0}'}"
+                   FontAttributes="Bold"
+                   TextColor="#29445D"/>
+
+            <Label Text="{Binding Estado}"
+                   TextColor="Black"/>
+
+        </VerticalStackLayout>
+
+        <!-- Resultados del procesamiento -->
+
+        <VerticalStackLayout Grid.Row="2"
+                             BackgroundColor="White"
+                             Padding="10"
+                             Spacing="8">
+
+            <Label Text="Resultados"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#29445D"/>
+
+            <VerticalStackLayout
+                BindableLayout.ItemsSource="{Binding Resultados}"
+                Spacing="5">
+
+                <BindableLayout.ItemTemplate>
+
+                    <DataTemplate x:DataType="x:String">
+
+                        <Label Text="{Binding .}"
+                               TextColor="Black"/>
+
+                    </DataTemplate>
+
+                </BindableLayout.ItemTemplate>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+        <!-- Historial de consultas -->
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+
+            <Label Text="Historial de consultas"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#29445D"
+                   VerticalOptions="Center"/>
+
+            <Button Grid.Column="1"
+                    Text="Actualizar"
+                    BackgroundColor="#29445D"
+                    TextColor="White"
+                    Command="{Binding CargarHistorialCommand}"/>
+
+        </Grid>
+
+        <!-- Encabezados de la tabla -->
+
+        <Grid Grid.Row="4"
+              ColumnDefinitions="*,*,2*,*,2*,2*,*"
+              BackgroundColor="#29445D"
+              Padding="10">
+
+            <Label Text="Mascota"
+                   TextColor="White"/>
+
+            <Label Grid.Column="1"
+                   Text="Especie"
+                   TextColor="White"/>
+
+            <Label Grid.Column="2"
+                   Text="Propietario"
+                   TextColor="White"/>
+
+            <Label Grid.Column="3"
+                   Text="Fecha"
+                   TextColor="White"/>
+
+            <Label Grid.Column="4"
+                   Text="Motivo"
+                   TextColor="White"/>
+
+            <Label Grid.Column="5"
+                   Text="Diagnóstico"
+                   TextColor="White"/>
+
+            <Label Grid.Column="6"
+                   Text="Costo"
+                   TextColor="White"/>
+
+        </Grid>
+
+        <!-- Registros del historial -->
+
+        <CollectionView Grid.Row="5"
+                        ItemsSource="{Binding Historial}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+
+                <Label Text="No hay consultas registradas."
+                       TextColor="#555555"
+                       Margin="10"/>
+
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:ConsultaDetalle">
+
+                    <Grid RowDefinitions="Auto,1"
+                          BackgroundColor="White">
+
+                        <Grid ColumnDefinitions="*,*,2*,*,2*,2*,*"
+                              Padding="10">
+
+                            <Label Text="{Binding Mascota}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Especie}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding Dueno}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="3"
+                                   Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="4"
+                                   Text="{Binding Motivo}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="5"
+                                   Text="{Binding Diagnostico}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="6"
+                                   Text="{Binding Costo, StringFormat='{0:C2}'}"
+                                   TextColor="Black"/>
+
+                        </Grid>
+
+                        <BoxView Grid.Row="1"
+                                 HeightRequest="1"
+                                 Color="#DDDDDD"/>
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

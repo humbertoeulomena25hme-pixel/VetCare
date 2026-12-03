@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VetCare.ViewModels"
+             xmlns:models="clr-namespace:VetCare.Models"
+             x:Class="VetCare.Views.ConsultasPage"
+             x:DataType="vm:ConsultasViewModel"
+             Title="Consultas"
+             BackgroundColor="#F5F5F5">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="15">
+
+        <Label Text="Registro de consultas"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="#29445D"/>
+
+        <!-- BOTONES PRINCIPALES -->
+        <HorizontalStackLayout Grid.Row="1"
+                               Spacing="10"
+                               IsVisible="{Binding MostrarLista}">
+
+            <Button Text="Agregar"
+                    BackgroundColor="#29445D"
+                    TextColor="White"
+                    Command="{Binding AgregarCommand}"/>
+
+            <Button Text="Editar"
+                    BackgroundColor="#29445D"
+                    TextColor="White"
+                    Command="{Binding EditarCommand}"/>
+
+            <Button Text="Eliminar"
+                    BackgroundColor="#B33A3A"
+                    TextColor="White"
+                    Command="{Binding EliminarCommand}"/>
+
+        </HorizontalStackLayout>
+
+        <!-- FORMULARIO -->
+        <ScrollView Grid.Row="2"
+                    IsVisible="{Binding MostrarFormulario}">
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="Datos de la consulta"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#29445D"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="20"
+                      RowSpacing="15">
+
+                    <VerticalStackLayout>
+                        <Label Text="Mascota"
+                               TextColor="Black"/>
+
+                        <Picker Title="Selecciona una mascota"
+                                ItemsSource="{Binding Mascotas}"
+                                SelectedItem="{Binding MascotaSeleccionada}"
+                                ItemDisplayBinding="{Binding Nombre}"
+                                IsEnabled="{Binding EsNueva}"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Fecha"
+                               TextColor="Black"/>
+
+                        <DatePicker Date="{Binding Fecha}"
+                                    Format="dd/MM/yyyy"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1">
+                        <Label Text="Motivo"
+                               TextColor="Black"/>
+
+                        <Entry Text="{Binding Motivo}"
+                               Placeholder="Motivo de la consulta"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1"
+                                         Grid.Column="1">
+                        <Label Text="Diagnóstico"
+                               TextColor="Black"/>
+
+                        <Entry Text="{Binding Diagnostico}"
+                               Placeholder="Diagnóstico de la mascota"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2"
+                                         Grid.ColumnSpan="2">
+
+                        <Label Text="Costo de la consulta"
+                               TextColor="Black"/>
+
+                        <Label Text="{Binding Costo, StringFormat='{0:C2}'}"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#29445D"/>
+
+                        <Label Text="Recomendación"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
+
+                        <Label Text="{Binding Recomendacion}"
+                               TextColor="Black"/>
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <HorizontalStackLayout Spacing="10">
+
+                    <Button Text="Guardar"
+                            BackgroundColor="#29445D"
+                            TextColor="White"
+                            Command="{Binding GuardarCommand}"/>
+
+                    <Button Text="Cancelar"
+                            BackgroundColor="#777777"
+                            TextColor="White"
+                            Command="{Binding LimpiarCommand}"/>
+
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- TABLA DE CONSULTAS -->
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,*"
+              IsVisible="{Binding MostrarLista}">
+
+            <!-- ENCABEZADOS -->
+            <Grid ColumnDefinitions="*,*,*,*,2*,2*,*"
+                  BackgroundColor="#29445D"
+                  Padding="10">
+
+                <Label Text="Mascota"
+                       TextColor="White"/>
+
+                <Label Grid.Column="1"
+                       Text="Especie"
+                       TextColor="White"/>
+
+                <Label Grid.Column="2"
+                       Text="Propietario"
+                       TextColor="White"/>
+
+                <Label Grid.Column="3"
+                       Text="Fecha"
+                       TextColor="White"/>
+
+                <Label Grid.Column="4"
+                       Text="Motivo"
+                       TextColor="White"/>
+
+                <Label Grid.Column="5"
+                       Text="Diagnóstico"
+                       TextColor="White"/>
+
+                <Label Grid.Column="6"
+                       Text="Costo"
+                       TextColor="White"/>
+
+            </Grid>
+
+            <!-- REGISTROS -->
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Consultas}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding Seleccionado, Mode=TwoWay}"
+                            IsEnabled="True">
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hay consultas registradas."
+                           TextColor="#555555"
+                           Margin="10"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate x:DataType="models:ConsultaDetalle">
+
+                        <Grid RowDefinitions="Auto,1"
+                              BackgroundColor="White">
+
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor"
+                                                    Value="White"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor"
+                                                    Value="#D6E4F0"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+
+                            <Grid ColumnDefinitions="*,*,*,*,2*,2*,*"
+                                  Padding="10">
+
+                                <Label Text="{Binding Mascota}"
+                                       TextColor="Black"/>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding Especie}"
+                                       TextColor="Black"/>
+
+                                <Label Grid.Column="2"
+                                       Text="{Binding Dueno}"
+                                       TextColor="Black"/>
+
+                                <Label Grid.Column="3"
+                                       Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}"
+                                       TextColor="Black"/>
+
+                                <Label Grid.Column="4"
+                                       Text="{Binding Motivo}"
+                                       TextColor="Black"/>
+
+                                <Label Grid.Column="5"
+                                       Text="{Binding Diagnostico}"
+                                       TextColor="Black"/>
+
+                                <Label Grid.Column="6"
+                                       Text="{Binding Costo, StringFormat='{0:C2}'}"
+                                       TextColor="Black"/>
+
+                            </Grid>
+
+                            <BoxView Grid.Row="1"
+                                     HeightRequest="1"
+                                     Color="#DDDDDD"/>
+
+                        </Grid>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+
+        <ActivityIndicator Grid.Row="2"
+                           IsRunning="{Binding Ocupado}"
+                           IsVisible="{Binding Ocupado}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           InputTransparent="True"
+                           Color="#29445D"/>
+
+    </Grid>
+
+</ContentPage>

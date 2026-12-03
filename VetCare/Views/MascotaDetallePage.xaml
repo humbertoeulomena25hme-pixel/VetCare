@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VetCare.ViewModels"
+             xmlns:models="clr-namespace:VetCare.Models"
+             x:Class="VetCare.Views.MascotaDetallePage"
+             x:DataType="vm:MascotaDetalleViewModel"
+             Title="{Binding Titulo}"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Datos de la mascota -->
+
+            <Label Text="Datos de la mascota"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#29445D" />
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="20"
+                  RowSpacing="10">
+
+                <VerticalStackLayout>
+                    <Label Text="Especie" TextColor="Black" />
+                    <Picker ItemsSource="{Binding Especies}"
+                            SelectedItem="{Binding EspecieSeleccionada}"
+                            IsEnabled="{Binding EsNueva}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Nombre" TextColor="Black" />
+                    <Entry Text="{Binding Nombre}"
+                           Placeholder="Nombre de la mascota" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1">
+                    <Label Text="Raza" TextColor="Black" />
+                    <Entry Text="{Binding Raza}"
+                           Placeholder="Raza de la mascota" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                    <Label Text="Peso (kg)" TextColor="Black" />
+                    <Entry Text="{Binding Peso}"
+                           Keyboard="Numeric"
+                           Placeholder="Peso de la mascota" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="2">
+                    <Label Text="Fecha de nacimiento"
+                           TextColor="Black" />
+                    <DatePicker Date="{Binding FechaNacimiento}"
+                                Format="dd/MM/yyyy" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="2" Grid.Column="1">
+                    <Label Text="{Binding EtiquetaDetalle}"
+                           TextColor="Black" />
+                    <Picker ItemsSource="{Binding OpcionesDetalle}"
+                            SelectedItem="{Binding DetalleSeleccionado}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="3" Grid.ColumnSpan="2">
+                    <Label Text="Propietario" TextColor="Black" />
+                    <Picker ItemsSource="{Binding Duenos}"
+                            SelectedItem="{Binding DuenoSeleccionado}"
+                            Title="Selecciona un propietario" />
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <HorizontalStackLayout Spacing="10">
+
+                <Button Text="Guardar"
+                        BackgroundColor="#29445D"
+                        TextColor="White"
+                        Command="{Binding GuardarCommand}" />
+
+                <Button Text="Eliminar"
+                        BackgroundColor="#B33A3A"
+                        TextColor="White"
+                        Command="{Binding EliminarCommand}"
+                        IsVisible="{Binding EsExistente}" />
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

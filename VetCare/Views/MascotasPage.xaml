@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VetCare.ViewModels"
+             xmlns:models="clr-namespace:VetCare.Models"
+             x:Class="VetCare.Views.MascotasPage"
+             x:DataType="vm:MascotasViewModel"
+             Title="Mascotas"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
+          Padding="20"
+          RowSpacing="10">
+
+        <Label Text="Registro de mascotas"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="#29445D"/>
+
+        <!-- Buscador -->
+
+        <SearchBar Grid.Row="1"
+                   Placeholder="Buscar mascota o propietario..."
+                   Text="{Binding Filtro}"
+                   SearchCommand="{Binding CargarCommand}"/>
+
+        <!-- Botones principales -->
+
+        <HorizontalStackLayout Grid.Row="2"
+                               Spacing="10">
+
+            <Button Text="Agregar"
+                    BackgroundColor="#29445D"
+                    TextColor="White"
+                    Command="{Binding NuevaCommand}"/>
+
+            <Button Text="Editar"
+                    BackgroundColor="#29445D"
+                    TextColor="White"
+                    Command="{Binding EditarCommand}"/>
+
+            <Button Text="Eliminar"
+                    BackgroundColor="#B33A3A"
+                    TextColor="White"
+                    Command="{Binding EliminarCommand}"/>
+
+        </HorizontalStackLayout>
+
+        <!-- Encabezados de la tabla -->
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*,*,*,2*,*"
+              BackgroundColor="#29445D"
+              Padding="10">
+
+            <Label Text="Nombre"
+                   TextColor="White"/>
+
+            <Label Grid.Column="1"
+                   Text="Especie"
+                   TextColor="White"/>
+
+            <Label Grid.Column="2"
+                   Text="Raza"
+                   TextColor="White"/>
+
+            <Label Grid.Column="3"
+                   Text="Característica"
+                   TextColor="White"/>
+
+            <Label Grid.Column="4"
+                   Text="Propietario"
+                   TextColor="White"/>
+
+            <Label Grid.Column="5"
+                   Text="Consultas"
+                   TextColor="White"/>
+
+        </Grid>
+
+        <!-- Registros de mascotas -->
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Mascotas}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding Seleccionado, Mode=TwoWay}"
+                        IsEnabled="True">
+
+            <CollectionView.EmptyView>
+
+                <Label Text="No hay mascotas para mostrar."
+                       TextColor="#555555"
+                       Margin="10"/>
+
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:MascotaConDueno">
+
+                    <Grid RowDefinitions="Auto,1"
+                          BackgroundColor="White">
+
+                        <!-- Color de la fila seleccionada -->
+
+                        <VisualStateManager.VisualStateGroups>
+
+                            <VisualStateGroup Name="CommonStates">
+
+                                <VisualState Name="Normal">
+
+                                    <VisualState.Setters>
+
+                                        <Setter Property="BackgroundColor"
+                                                Value="White"/>
+
+                                    </VisualState.Setters>
+
+                                </VisualState>
+
+                                <VisualState Name="Selected">
+
+                                    <VisualState.Setters>
+
+                                        <Setter Property="BackgroundColor"
+                                                Value="#D6E4F0"/>
+
+                                    </VisualState.Setters>
+
+                                </VisualState>
+
+                            </VisualStateGroup>
+
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid ColumnDefinitions="*,*,*,*,2*,*"
+                              Padding="10">
+
+                            <Label Text="{Binding Nombre}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Especie}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding Raza}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="3"
+                                   Text="{Binding Detalle}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="4"
+                                   Text="{Binding Dueno}"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Column="5"
+                                   Text="{Binding TotalConsultas}"
+                                   TextColor="Black"/>
+
+                        </Grid>
+
+                        <BoxView Grid.Row="1"
+                                 Color="#DDDDDD"
+                                 HeightRequest="1"/>
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="4"
+                           IsRunning="{Binding Ocupado}"
+                           IsVisible="{Binding Ocupado}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           InputTransparent="True"
+                           Color="#29445D"/>
+
+    </Grid>
+
+</ContentPage>

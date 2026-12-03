@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VetCare.Views.IndexPage"
+             Title="Inicio"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="40"
+                             Spacing="25"
+                             MaximumWidthRequest="800"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+
+            <Label Text="Bienvenido a VetCare"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   TextColor="#29445D"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Sistema de gestión veterinaria"
+                   FontSize="22"
+                   TextColor="#555555"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Selecciona el módulo al que deseas acceder."
+                   FontSize="16"
+                   TextColor="#555555"
+                   HorizontalTextAlignment="Center"/>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="20"
+                  RowSpacing="20"
+                  Margin="0,20,0,20">
+
+                <Button Text="Mascotas"
+                        BackgroundColor="#29445D"
+                        TextColor="White"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        HeightRequest="100"
+                        WidthRequest="280"
+                        CornerRadius="8"
+                        Clicked="IrMascotas"/>
+
+                <Button Grid.Column="1"
+                        Text="Propietarios"
+                        BackgroundColor="#29445D"
+                        TextColor="White"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        HeightRequest="100"
+                        WidthRequest="280"
+                        CornerRadius="8"
+                        Clicked="IrPropietarios"/>
+
+                <Button Grid.Row="1"
+                        Text="Consultas"
+                        BackgroundColor="#29445D"
+                        TextColor="White"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        HeightRequest="100"
+                        WidthRequest="280"
+                        CornerRadius="8"
+                        Clicked="IrConsultas"/>
+
+                <Button Grid.Row="1"
+                        Grid.Column="1"
+                        Text="Reportes"
+                        BackgroundColor="#29445D"
+                        TextColor="White"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        HeightRequest="100"
+                        WidthRequest="280"
+                        CornerRadius="8"
+                        Clicked="IrReportes"/>
+
+            </Grid>
+
+            <Label Text="VetCare — Sistema de gestión veterinaria"
+                   FontSize="14"
+                   TextColor="#777777"
+                   HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

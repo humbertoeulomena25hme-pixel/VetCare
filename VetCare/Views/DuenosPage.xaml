@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VetCare.ViewModels"
+             xmlns:models="clr-namespace:VetCare.Models"
+             x:Class="VetCare.Views.DuenosPage"
+             x:DataType="vm:DuenosViewModel"
+             Title="Propietarios"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
+          Padding="20"
+          RowSpacing="10">
+
+        <Label Text="Registro de propietarios"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="#29445D" />
+
+        <!-- Botones principales -->
+
+        <Grid Grid.Row="1"
+      ColumnDefinitions="*,*,*"
+      ColumnSpacing="10"
+      IsEnabled="{Binding MostrarLista}">
+
+            <Button Text="Agregar"
+                    WidthRequest="100"
+                    HeightRequest="40"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    BackgroundColor="#29445D"
+                    TextColor="White"
+                    Command="{Binding AgregarCommand}"/>
+
+            <Button Text="Editar"
+                    WidthRequest="100"
+                    HeightRequest="40"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    BackgroundColor="#29445D"
+                    TextColor="White"
+                    Command="{Binding AgregarCommand}"/>
+
+            <Button Text="Eliminar"
+                    WidthRequest="100"
+                    HeightRequest="40"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    BackgroundColor="#B33A3A"
+                    TextColor="White"
+                    Command="{Binding AgregarCommand}"/>
+
+        </Grid>
+
+        <!-- Formulario de registro y edición -->
+
+        <VerticalStackLayout Grid.Row="2"
+                             Spacing="8"
+                             IsVisible="{Binding MostrarFormulario}">
+
+            <Label Text="{Binding TituloFormulario}"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#29445D" />
+
+            <Label Text="Nombre completo" TextColor="Black" />
+
+            <Entry Placeholder="Nombre completo"
+                   Text="{Binding Nombre}" />
+
+            <Label Text="Teléfono" TextColor="Black" />
+
+            <Entry Placeholder="Teléfono (10 dígitos)"
+                   Keyboard="Telephone"
+                   MaxLength="10"
+                   Text="{Binding Telefono}" />
+
+            <Label Text="Correo electrónico" TextColor="Black" />
+
+            <Entry Placeholder="Correo electrónico (opcional)"
+                   Keyboard="Email"
+                   Text="{Binding Email}" />
+
+            <HorizontalStackLayout Spacing="10">
+
+                <Button Text="Guardar"
+                        BackgroundColor="#29445D"
+                        TextColor="White"
+                        Command="{Binding GuardarCommand}" />
+
+                <Button Text="Cancelar"
+                        BackgroundColor="#666666"
+                        TextColor="White"
+                        Command="{Binding LimpiarCommand}" />
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+        <!-- Encabezados de la tabla -->
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="2*,*,2*"
+              BackgroundColor="#29445D"
+              Padding="10">
+
+            <Label Text="Nombre completo"
+                   TextColor="White" />
+
+            <Label Grid.Column="1"
+                   Text="Teléfono"
+                   TextColor="White" />
+
+            <Label Grid.Column="2"
+                   Text="Correo electrónico"
+                   TextColor="White" />
+
+        </Grid>
+
+        <!-- Lista de propietarios -->
+
+        <CollectionView Grid.Row="4"
+                ItemsSource="{Binding Duenos}"
+                SelectionMode="Single"
+                SelectedItem="{Binding Seleccionado, Mode=TwoWay}"
+                IsEnabled="True">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay propietarios registrados."
+                       HorizontalOptions="Center"
+                       Margin="20" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Dueno">
+
+                    <Grid RowDefinitions="Auto,1"
+                          BackgroundColor="White">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor"
+                                                Value="White" />
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor"
+                                                Value="#D6E4F0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid ColumnDefinitions="2*,*,2*"
+                              Padding="10">
+
+                            <Label Text="{Binding Nombre}"
+                                   TextColor="Black" />
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Telefono}"
+                                   TextColor="Black" />
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding Email}"
+                                   TextColor="Black" />
+
+                        </Grid>
+
+                        <BoxView Grid.Row="1"
+                                 Color="#DDDDDD"
+                                 HeightRequest="1" />
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

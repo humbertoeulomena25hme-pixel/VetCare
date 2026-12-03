@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:VetCare.Views"
+       x:Class="VetCare.AppShell"
+       Title="VetCare"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#29445D"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Shell.TabBarBackgroundColor="#29445D"
+       Shell.TabBarTitleColor="White"
+       Shell.TabBarForegroundColor="White"
+       Shell.TabBarUnselectedColor="#BCC9D4">
+
+    <TabBar>
+
+        <ShellContent Title="Inicio"
+                      Route="inicio"
+                      ContentTemplate="{DataTemplate views:IndexPage}"/>
+
+        <ShellContent Title="Mascotas"
+                      Route="mascotas"
+                      ContentTemplate="{DataTemplate views:MascotasPage}"/>
+
+        <ShellContent Title="Propietarios"
+                      Route="duenos"
+                      ContentTemplate="{DataTemplate views:DuenosPage}"/>
+
+        <ShellContent Title="Consultas"
+                      Route="consultas"
+                      ContentTemplate="{DataTemplate views:ConsultasPage}"/>
+
+        <ShellContent Title="Reportes"
+                      Route="reportes"
+                      ContentTemplate="{DataTemplate views:ReportesPage}"/>
+
+    </TabBar>
+
+</Shell>
